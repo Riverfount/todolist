@@ -1,0 +1,27 @@
+# Dynaconf — configurações por ambiente
+# Carregado em ordem: [default] → [development] → [testing] → [production]
+# Variáveis de ambiente com prefixo TODOLIST_ sobrescrevem qualquer valor aqui.
+
+[default]
+app_name = "TodoList API"
+debug = false
+jwt_algorithm = "HS256"
+access_token_expire_minutes = 30
+refresh_token_expire_days = 7
+
+[development]
+debug = true
+database_url = "postgresql+asyncpg://todouser:todopass@localhost:5432/todolist"
+
+[testing]
+debug = true
+# banco isolado para testes — nunca aponta para o banco de desenvolvimento
+database_url = "postgresql+asyncpg://todouser:todopass@localhost:5432/todolist_test"
+access_token_expire_minutes = 5
+refresh_token_expire_days = 1
+
+[production]
+debug = false
+# database_url e jwt_secret devem vir de .secrets.toml ou variáveis de ambiente
+access_token_expire_minutes = 15
+refresh_token_expire_days = 7
